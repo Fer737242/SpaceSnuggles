@@ -1,0 +1,70 @@
+/* GLOBAL ALIEN THEME */
+
+body {
+    background-color: #1a1a2e; /* Deep Space Background */
+    color: #e94560;            /* Neon Pink Text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar Customization */
+.navbar {
+    background-color: #16213e !important;
+    border-bottom: 2px solid #0f3460;
+}
+
+.navbar-brand {
+    color: #e94560 !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    color: #ffffff !important;
+}
+
+.nav-link:hover {
+    color: #e94560 !important;
+}
+
+/* Card Styling (Reusable for Forms & Profiles) */
+.card {
+    background-color: #16213e;
+    border: 1px solid #0f3460;
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.2); /* Neon Glow */
+}
+
+.card-header {
+    background-color: #0f3460;
+    color: #fff;
+    border-bottom: 1px solid #1a1a2e;
+}
+
+/* Form Inputs */
+.form-control {
+    background-color: #0f3460;
+    color: #fff;
+    border: 1px solid #533483;
+}
+
+.form-control:focus {
+    background-color: #1a1a2e;
+    color: #fff;
+    border-color: #e94560;
+    box-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+}
+
+.form-label {
+    color: #ffffff; /* Make labels white for readability */
+}
+
+/* Links */
+a {
+    color: #e94560;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
