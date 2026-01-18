@@ -68,21 +68,21 @@ docker compose down
 
 ### Fernando Vazquez Juarez - 737242 - Comments
 
-### Credentials
+- Credentials
 
-### Some passwords are the same for max security...👀
+Some passwords are the same for max security...👀
 
-### leon.kennedy@aol.com / 123
+leon.kennedy@aol.com / 123
 
-### gamora@whoberi.com / 123
+gamora@whoberi.com / 123
 
-### zog@mars.com /123
+zog@mars.com /123
 
-### estela@log.com / abc
+estela@log.com / abc
 
-### MVC
+### Coding patter - MVC
 
-- User and Profile use Models and the Message and Like features use associative arrays. This decision was made because those features rely on JOINs by merging info from the profiles and messages, and: 'associative arrays offer a more flexible structure for handling these data sets without the overhead of complex DTO mapping'
+- User and Profile use Models, the Message and Like features use associative arrays. This decision was made because those features rely on JOINs by merging info from the profiles and messages, and: 'associative arrays offer a more flexible structure for handling these data sets without the overhead of complex DTO mapping'
 
 ### Compliance
 
@@ -90,8 +90,8 @@ docker compose down
 
 - Using **password_hash**
 - Implementing **PDO Prepared Statements**
-- **Terms of Service** and **Cookie Policy**
-- Allowing users to manage/delete their Likes
+- **Terms of Service** and **Cookie Policy** - Views/partials/footer
+- Allowing users to manage/delete their Likes - UserController via deleteAccount
 
 ### WCAG
 
@@ -99,3 +99,7 @@ docker compose down
 - **High-contrast UI elements** due to dark theme
 - Implements **Bootstrap** for a fully responsive and operable layout.
 - Clear and cool **PHP-driven feedback alerts** for user actions
+
+### Security configuration
+
+- Database credentials are included in Database.php to ensure the Docker container connects without requiring extra configuration steps during grading. Also, I could even remove them since we got the functional boilerplate from class
