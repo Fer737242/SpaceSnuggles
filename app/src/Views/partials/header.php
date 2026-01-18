@@ -4,9 +4,10 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title><?= $pageTitle ?? 'Alien Dating'; ?></title>
+        <title><?= $pageTitle ?? 'SpaceSnuggles'; ?></title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="/assets/css/style.css" rel="stylesheet">
+        <link rel="icon" type="image/jpeg" href="/uploads/favicon.jpeg">
     </head>
 
     <body>
@@ -25,7 +26,7 @@
         <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-danger mb-4"
             aria-label="Main navigation">
             <div class="container">
-                <a class="navbar-brand fw-bold text-danger" href="/">🛸 ALIEN DATING</a>
+                <a class="navbar-brand fw-bold text-danger" href="/">🛸 SPACE SNUGGLES</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                     aria-label="Toggle navigation menu">
                     <span class="navbar-toggler-icon"></span>
@@ -92,7 +93,8 @@
                         Are you sure you want to go offline?
                     </div>
                     <div class="modal-footer border-secondary justify-content-center">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Stay logged in">Stay</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                            aria-label="Stay logged in">Stay</button>
                         <a href="/logout" class="btn btn-danger">Logout</a>
                     </div>
                 </div>
