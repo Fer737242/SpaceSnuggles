@@ -1,59 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php require __DIR__ . '/partials/header.php'; ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpaceSnuggles - Register</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <link href="/assets/css/style.css" rel="stylesheet">
-</head>
-<!-- see http://localhost/register -->
-
-<body>
-
-    <?php require __DIR__ . '/partials/header.php'; ?>
-
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-                <div class="card shadow-lg">
-                    <div class="card-header text-center py-3">
-                        <h3>Join the Galaxy &#x1F30C;</h3>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card bg-dark text-white p-4 shadow border-success">
+                <h2 class="text-center mb-4">Join the Galaxy</h2>
+                <form action="/register" method="POST">
+                    <div class="mb-3">
+                        <label>New Email Transmission</label>
+                        <input type="email" name="email" class="form-control bg-secondary text-white border-0" required>
                     </div>
-                    <div class="card-body p-4">
-
-                        <form action="/register" method="POST">
-
-                            <div class="mb-3">
-                                <label for="email" class="form-label text-light">Cosmic Email</label>
-                                <input type="email" class="form-control" id="email" name="email" required
-                                    placeholder="zog@mars.com">
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="password" class="form-label text-light">Password</label>
-                                <input type="password" class="form-control" id="password" name="password" required>
-                            </div>
-
-                            <div class="mb-3 text-center">
-                                <div class="d-grid">
-                                    <a href="/login" class="btn btn-primary btn-lg">Login</a>
-                                </div>
-                            </div>
-
-                            <div class="d-grid gap-2 mt-4">
-                                <button type="submit" class="btn btn-danger btn-lg">Register</button>
-                            </div>
-                        </form>
-
+                    <div class="mb-3">
+                        <label>Create Security Code</label>
+                        <input type="password" name="password" class="form-control bg-secondary text-white border-0"
+                            required>
                     </div>
+                    <button type="submit" class="btn btn-success w-100 py-2">Initialize Account</button>
+                </form>
+                <div class="mt-3 text-center">
+                    <a href="/login" class="text-muted small">Already registered? Log in here.</a>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-</body>
-
-</html>
+<?php require __DIR__ . '/partials/footer.php'; ?>

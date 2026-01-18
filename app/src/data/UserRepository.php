@@ -5,9 +5,9 @@ namespace App\Data;
 use App\Models\User;
 use PDO;
 
-require_once 'Database.php';
+require_once __DIR__ . '/Database.php';
 
-class UserRepository
+class UserRepository implements UserRepositoryInterface
 {
     private $db;
 
@@ -46,11 +46,13 @@ class UserRepository
 
     public function findByEmail($email)
     {
-        $query = "SELECT * FROM user WHERE email = :email";
-        $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':email', $email);
-        $stmt->execute();
+        $query = "SELECT u.*, p.first_name 
+              FROM user u 
+              LEFT JOIN profiles p ON u.user_id = p.user_id 
+              WHERE u.email = :email";
 
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([':email' => $email]);
         return $stmt->fetch();
     }
 }

@@ -1,13 +1,15 @@
 # Docker template for PHP projects
+
 This repository provides a starting template for PHP application development.
 
 It contains:
-* NGINX webserver
-* PHP FastCGI Process Manager with PDO MySQL support
-* MariaDB (GPL MySQL fork)
-* PHPMyAdmin
-* Composer
-* Composer package [nikic/fast-route](https://github.com/nikic/FastRoute) for routing
+
+- NGINX webserver
+- PHP FastCGI Process Manager with PDO MySQL support
+- MariaDB (GPL MySQL fork)
+- PHPMyAdmin
+- Composer
+- Composer package [nikic/fast-route](https://github.com/nikic/FastRoute) for routing
 
 ## Setup
 
@@ -17,6 +19,7 @@ It contains:
 ## Usage
 
 In a terminal, from the cloned project folder, run:
+
 ```bash
 docker compose up
 ```
@@ -53,13 +56,30 @@ PHPMyAdmin provides basic database administration. It is accessible at [localhos
 
 Credentials are defined in `docker-compose.yml`. They are: developer/secret123
 
-
 ### Stopping the docker container
 
-If you want to stop the containers, press Ctrl+C. 
+If you want to stop the containers, press Ctrl+C.
 
 Or run:
+
 ```bash
 docker compose down
 ```
 
+### Fernando Vazquez Juarez - 737242 - Comments
+
+## 📜 Compliance & Ethics
+
+### GDPR
+
+- Using **password_hash**
+- Implementing **PDO Prepared Statements**
+- **Terms of Service** and **Cookie Policy**
+- Allowing users to manage/delete their Likes
+
+### WCAG
+
+- Includes **Alt text** for all uploaded images
+- **High-contrast UI elements** due to dark theme
+- Implements **Bootstrap** for a fully responsive and operable layout.
+- Clear and cool **PHP-driven feedback alerts** for user actions

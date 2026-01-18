@@ -27,25 +27,31 @@ class UserController
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = $_POST['email'];
-            $password = $_POST['password'];
-
+            $password = $_POST['password']; // Raw 
             if ($this->userRepository->emailExists($email)) {
                 echo "<div class='alert alert-danger'>Email already taken!</div>";
                 $this->register();
                 return;
             }
-
+            // Pass the RAW password to the User model.  The Repository will handle the hashing inside the create() method
             $newUser = new User($email, $password);
-
             if ($this->userRepository->create($newUser)) {
-                // Redirect to homepage or login
-                header("Location: /");
-                exit();
+                $dbUser = $this->userRepository->findByEmail($email);
+                if ($dbUser) {
+                    if (session_status() === PHP_SESSION_NONE) {
+                        session_start();
+                    }
+                    $_SESSION['user_id'] = $dbUser['user_id'];
+                    $_SESSION['email'] = $dbUser['email'];
+                    header("Location: /profile");
+                    exit();
+                }
             } else {
-                echo "Something went wrong.";
+                echo "Something went wrong during registration.";
             }
         }
     }
+
     public function login()
     {
         require __DIR__ . '/../Views/login.php';
@@ -65,6 +71,7 @@ class UserController
                 }
 
                 $_SESSION['user_id'] = $userData['user_id'];
+                $_SESSION['user_name'] = $userData['first_name'];
                 $_SESSION['role'] = $userData['role'];
                 $_SESSION['email'] = $userData['email'];
                 header("Location: /");
