@@ -16,7 +16,7 @@
                         <input type="password" name="password" class="form-control bg-secondary text-white border-0"
                             required>
                     </div>
-                    <button type="submit" class="btn btn-danger w-100 py-2">Login</button>
+                    <button type="submit" class="btn btn-danger w-100 py-2" aria-label="Log in to your account">Login</button>
                 </form>
             </div>
         </div>

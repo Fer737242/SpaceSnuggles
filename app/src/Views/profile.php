@@ -86,7 +86,7 @@
                         </div>
 
                         <div class="d-grid">
-                            <button type="submit" class="btn btn-outline-primary btn-lg">
+                            <button type="submit" class="btn btn-outline-primary btn-lg" aria-label="Update profile information">
                                 <i class="bi bi-save-fill"></i> Update Identity
                             </button>
                         </div>
@@ -103,7 +103,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <h5 class="card-title text-danger mb-0">Danger Zone</h5>
                 <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                    data-bs-target="#deleteAccountModal">
+                    data-bs-target="#deleteAccountModal" aria-label="Delete account">
                     Delete Account
                 </button>
             </div>
@@ -128,10 +128,10 @@
                     <p>This action <strong>cannot</strong> be undone. Your profile will be permanently erased.</p>
                 </div>
                 <div class="modal-footer border-secondary">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abort</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Cancel account deletion">Abort</button>
                     <form action="/delete-account" method="POST">
                         <input type="hidden" name="csrf_token" value="<?= \App\Security\CsrfToken::generate() ?>">
-                        <button type="submit" class="btn btn-danger">Confirm Deletion</button>
+                        <button type="submit" class="btn btn-danger" aria-label="Confirm account deletion">Confirm Deletion</button>
                     </form>
                 </div>
             </div>

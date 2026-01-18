@@ -22,7 +22,8 @@
             aria-label="Main navigation">
             <div class="container">
                 <a class="navbar-brand fw-bold text-danger" href="/">🛸 ALIEN DATING</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-label="Toggle navigation menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
@@ -30,41 +31,41 @@
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
                         <?php if (isset($_SESSION['user_id'])): ?>
-                        <li class="nav-item"><a class="nav-link" href="/browse">Browse</a></li>
-                        <li class="nav-item">
-                            <a class="nav-link position-relative" href="/matches">
-                                Matches & Signals
-                                <?php if ($incomingCount > 0): ?>
-                                <span class="badge rounded-pill bg-danger ms-1"><?= $incomingCount ?></span>
-                                <?php endif; ?>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/messages">Messages</a>
-                        </li>
+                            <li class="nav-item"><a class="nav-link" href="/browse">Browse</a></li>
+                            <li class="nav-item">
+                                <a class="nav-link position-relative" href="/matches">
+                                    Matches & Signals
+                                    <?php if ($incomingCount > 0): ?>
+                                        <span class="badge rounded-pill bg-danger ms-1"><?= $incomingCount ?></span>
+                                    <?php endif; ?>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/messages">Messages</a>
+                            </li>
                         <?php endif; ?>
                     </ul>
 
                     <ul class="navbar-nav ms-auto align-items-center">
                         <?php if (isset($_SESSION['user_id'])): ?>
-                        <li class="nav-item me-3">
-                            <span class="navbar-text me-3 text-white">
-                                Hi, <strong
-                                    class="text-danger"><?= htmlspecialchars($_SESSION['user_name'] ?? 'Lifeform') ?></strong>!
-                                👽
-                            </span>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-info me-2" href="/profile">My Profile</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="btn btn-sm btn-outline-danger" href="#" data-bs-toggle="modal"
-                                data-bs-target="#logoutModal"> Logout </a>
-                        </li>
+                            <li class="nav-item me-3">
+                                <span class="navbar-text me-3 text-white">
+                                    Hi, <strong
+                                        class="text-danger"><?= htmlspecialchars($_SESSION['user_name'] ?? 'Lifeform') ?></strong>!
+                                    👽
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-info me-2" href="/profile">My Profile</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-outline-danger" href="#" data-bs-toggle="modal"
+                                    data-bs-target="#logoutModal"> Logout </a>
+                            </li>
                         <?php else: ?>
-                        <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
-                        <li class="nav-item ms-lg-2"><a class="btn btn-danger btn-sm text-white" href="/register">Join
-                                Now</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+                            <li class="nav-item ms-lg-2"><a class="btn btn-danger btn-sm text-white" href="/register">Join
+                                    Now</a></li>
                         <?php endif; ?>
                     </ul>
                 </div>
@@ -82,7 +83,7 @@
                         Are you sure you want to go offline?
                     </div>
                     <div class="modal-footer border-secondary justify-content-center">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Stay</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Stay logged in">Stay</button>
                         <a href="/logout" class="btn btn-danger">Logout</a>
                     </div>
                 </div>

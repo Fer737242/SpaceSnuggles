@@ -24,15 +24,15 @@
     <ul class="nav nav-tabs mb-4 border-bottom-0" id="matchTabs" role="tablist">
         <li class="nav-item">
             <button class="nav-link active bg-danger text-white fw-bold border-0" id="mutual-tab" data-bs-toggle="tab"
-                data-bs-target="#mutual" type="button">Matches 💖</button>
+                data-bs-target="#mutual" type="button" aria-label="View mutual matches">Matches 💖</button>
         </li>
         <li class="nav-item">
             <button class="nav-link text-info fw-bold border-0" id="signals-tab" data-bs-toggle="tab"
-                data-bs-target="#signals" type="button">Sent Signals 📡</button>
+                data-bs-target="#signals" type="button" aria-label="View sent signals">Sent Signals 📡</button>
         </li>
         <li class="nav-item">
             <button class="nav-link text-warning fw-bold border-0" id="received-signals-tab" data-bs-toggle="tab"
-                data-bs-target="#received-signals" type="button">Received Signals 📥</button>
+                data-bs-target="#received-signals" type="button" aria-label="View received signals">Received Signals 📥</button>
         </li>
     </ul>
 
@@ -48,7 +48,8 @@
                         <div class="col-md-4 mb-4">
                             <div class="card h-100 bg-black border-danger text-white">
                                 <img src="/uploads/<?= htmlspecialchars($match['profile_picture'] ?? 'default.png') ?>"
-                                    class="card-img-top" style="height: 200px; object-fit: cover;">
+                                    class="card-img-top" alt="<?= htmlspecialchars($match['first_name']) ?>'s profile picture"
+                                    title="<?= htmlspecialchars($match['first_name']) ?>" style="height: 200px; object-fit: cover;">
                                 <div class="card-body text-center">
                                     <h5 class="card-title"><?= htmlspecialchars($match['first_name']) ?></h5>
                                     <p class="badge bg-danger"><?= htmlspecialchars($match['species'] ?? 'Unknown') ?></p>
@@ -70,7 +71,8 @@
                         <div class="col-md-4 mb-4">
                             <div class="card h-100 bg-black border-info text-white">
                                 <img src="/uploads/<?= htmlspecialchars($signal['profile_picture'] ?? 'default.png') ?>"
-                                    class="card-img-top" style="height: 200px; object-fit: cover;">
+                                    class="card-img-top" alt="<?= htmlspecialchars($signal['first_name']) ?>'s profile picture"
+                                    title="<?= htmlspecialchars($signal['first_name']) ?>" style="height: 200px; object-fit: cover;">
                                 <div class="card-body text-center">
                                     <h5 class="card-title"><?= htmlspecialchars($signal['first_name']) ?></h5>
                                     <p class="badge bg-info text-dark"><?= htmlspecialchars($signal['species'] ?? 'Unknown') ?>
@@ -81,7 +83,8 @@
                                         <button type="button" class="btn btn-warning btn-sm w-100 fw-bold"
                                             data-bs-toggle="modal" data-bs-target="#unlikeModal"
                                             data-userid="<?= $signal['user_id'] ?>"
-                                            data-username="<?= htmlspecialchars($signal['first_name']) ?>">
+                                            data-username="<?= htmlspecialchars($signal['first_name']) ?>"
+                                            aria-label="Cancel signal to <?= htmlspecialchars($signal['first_name']) ?>">
                                             Cancel Signal
                                         </button>
                                     </form>
@@ -102,13 +105,15 @@
                         <div class="col-md-4 mb-4">
                             <div class="card h-100 bg-black border-warning text-white">
                                 <img src="/uploads/<?= htmlspecialchars($incoming['profile_picture'] ?? 'default.png') ?>"
-                                    class="card-img-top" style="height: 200px; object-fit: cover;">
+                                    class="card-img-top" alt="<?= htmlspecialchars($incoming['first_name']) ?>'s profile picture"
+                                    title="<?= htmlspecialchars($incoming['first_name']) ?>" style="height: 200px; object-fit: cover;">
                                 <div class="card-body text-center">
                                     <h5 class="card-title"><?= htmlspecialchars($incoming['first_name']) ?></h5>
                                     <p class="badge bg-warning text-dark">Wants to Connect!</p>
                                     <form action="/like/<?= $incoming['user_id'] ?>" method="POST" class="mt-2">
                                         <input type="hidden" name="csrf_token" value="<?= \App\Security\CsrfToken::generate() ?>">
-                                        <button type="submit" class="btn btn-warning btn-sm w-100 fw-bold">Send Signal
+                                        <button type="submit" class="btn btn-warning btn-sm w-100 fw-bold"
+                                            aria-label="Send signal back to <?= htmlspecialchars($incoming['first_name']) ?>">Send Signal
                                             Back</button>
                                     </form>
                                 </div>

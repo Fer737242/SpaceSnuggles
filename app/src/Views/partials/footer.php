@@ -53,7 +53,7 @@
                 <p><strong>2. Safety:</strong> Bring your own oxygen to all dates.</p>
             </div>
             <div class="modal-footer border-secondary">
-                <button type="button" class="btn btn-info btn-sm" data-bs-dismiss="modal">Acknowledged</button>
+                <button type="button" class="btn btn-info btn-sm" data-bs-dismiss="modal" aria-label="Acknowledge and close">Acknowledged</button>
             </div>
         </div>
     </div>

@@ -2,10 +2,10 @@
 
 <div class="container py-5">
     <?php if (isset($_GET['liked'])): ?>
-    <div id="flash-message" class="alert alert-success alert-dismissible fade show shadow mb-4" role="alert">
-        <i class="bi bi-wifi"></i> <strong>Signal Transmitted!</strong> Awaiting response.
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
+        <div id="flash-message" class="alert alert-success alert-dismissible fade show shadow mb-4" role="alert">
+            <i class="bi bi-wifi"></i> <strong>Signal Transmitted!</strong> Awaiting response.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
     <?php endif; ?>
 
     <div class="row justify-content-center">
@@ -52,7 +52,8 @@
                                     value="<?= \App\Security\CsrfToken::generate() ?>">
                                 <input type="hidden" name="source" value="details">
 
-                                <button type="submit" class="btn btn-primary btn-lg w-100 shadow">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 shadow"
+                                    aria-label="Send signal to <?= htmlspecialchars($alien['first_name']) ?>">
                                     <i class="bi bi-broadcast"></i> Send Signal
                                 </button>
 

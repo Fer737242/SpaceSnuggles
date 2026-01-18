@@ -16,7 +16,8 @@
                         <input type="password" name="password" class="form-control bg-secondary text-white border-0"
                             required>
                     </div>
-                    <button type="submit" class="btn btn-success w-100 py-2">Initialize Account</button>
+                    <button type="submit" class="btn btn-success w-100 py-2" aria-label="Create new account">Initialize
+                        Account</button>
                 </form>
                 <div class="mt-3 text-center">
                     <a href="/login" class="text-muted small">Already registered? Log in here.</a>
