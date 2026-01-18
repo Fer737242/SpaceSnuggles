@@ -102,4 +102,23 @@ class MessageRepository implements MessageRepositoryInterface
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
+
+    public function getUnreadConversationsCount(int $userId): int
+    {
+        $sql = "
+            SELECT COUNT(DISTINCT m1.sender_id)
+            FROM messages m1
+            WHERE m1.receiver_id = :userId
+            AND m1.created_at > COALESCE(
+                (SELECT MAX(m2.created_at) 
+                 FROM messages m2 
+                 WHERE m2.sender_id = :userId 
+                 AND m2.receiver_id = m1.sender_id),
+                '1970-01-01'
+            )
+        ";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':userId' => $userId]);
+        return (int) $stmt->fetchColumn();
+    }
 }

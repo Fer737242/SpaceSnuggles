@@ -16,7 +16,7 @@
                 <div class="card-body overflow-auto d-flex flex-column" id="chat-box">
 
                     <?php if (empty($messages)): ?>
-                        <div class="text-center text-muted mt-5">
+                        <div class="text-center text-light mt-5">
                             <i class="bi bi-broadcast fs-1"></i>
                             <p>Channel open. Send a signal.</p>
                         </div>
@@ -24,7 +24,7 @@
 
                     <?php foreach ($messages as $msg): ?>
                         <?php
-                        $isMe = ($msg['sender_id'] == $_SESSION['user_id']);
+                        $isMe = ((int)$msg['sender_id'] === (int)$_SESSION['user_id']);
                         ?>
 
                         <div class="d-flex mb-3 <?= $isMe ? 'justify-content-end' : 'justify-content-start' ?>">
@@ -33,7 +33,7 @@
                                         color: <?= $isMe ? '#000' : '#fff' ?>;">
 
                                 <p class="mb-1"><?= nl2br(htmlspecialchars($msg['content'])) ?></p>
-                                <small class="<?= $isMe ? 'text-dark' : 'text-muted' ?>" style="font-size: 0.75rem;">
+                                <small class="<?= $isMe ? 'text-dark' : 'text-light' ?>" style="font-size: 0.75rem;">
                                     <?= date('M d, H:i', strtotime($msg['created_at'])) ?>
                                 </small>
                             </div>

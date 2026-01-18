@@ -68,7 +68,23 @@ docker compose down
 
 ### Fernando Vazquez Juarez - 737242 - Comments
 
-### Compliance & Ethics
+### Credentials
+
+### Some passwords are the same for max security...👀
+
+### leon.kennedy@aol.com / 123
+
+### gamora@whoberi.com / 123
+
+### zog@mars.com /123
+
+### estela@log.com / abc
+
+### MVC
+
+- User and Profile use Models and the Message and Like features use associative arrays. This decision was made because those features rely on JOINs by merging info from the profiles and messages, and: 'associative arrays offer a more flexible structure for handling these data sets without the overhead of complex DTO mapping'
+
+### Compliance
 
 ### GDPR
 
@@ -83,7 +99,3 @@ docker compose down
 - **High-contrast UI elements** due to dark theme
 - Implements **Bootstrap** for a fully responsive and operable layout.
 - Clear and cool **PHP-driven feedback alerts** for user actions
-
-### MVC
-
-- User and Profile use Models and the Message and Like features use associative arrays. This decision was made because those features rely on JOINs by merging info from the profiles and messages, and: 'associative arrays offer a more flexible structure for handling these data sets without the overhead of complex DTO mapping'

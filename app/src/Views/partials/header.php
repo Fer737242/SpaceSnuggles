@@ -12,9 +12,13 @@
     <body>
         <?php
         $incomingCount = 0;
+        $messageCount = 0;
         if (isset($_SESSION['user_id'])) {
             $likeRepo = new \App\Repositories\LikeRepository();
             $incomingCount = $likeRepo->getReceivedCount($_SESSION['user_id']);
+
+            $messageRepo = new \App\Repositories\MessageRepository();
+            $messageCount = $messageRepo->getUnreadConversationsCount($_SESSION['user_id']);
         }
         ?>
 
@@ -41,7 +45,12 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/messages">Messages</a>
+                                <a class="nav-link position-relative" href="/messages">
+                                    Messages
+                                    <?php if ($messageCount > 0): ?>
+                                        <span class="badge rounded-pill bg-info ms-1"><?= $messageCount ?></span>
+                                    <?php endif; ?>
+                                </a>
                             </li>
                         <?php endif; ?>
                     </ul>

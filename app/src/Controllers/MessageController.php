@@ -22,7 +22,7 @@ class MessageController
             exit;
         }
         $userId = $_SESSION['user_id'];
-        $matches = $this->messageService->getMyMatches($userId);
+        $conversations = $this->messageService->getMyMatches($userId);
         require __DIR__ . '/../Views/inbox.php';
     }
 
@@ -35,8 +35,8 @@ class MessageController
             exit;
         }
         $userId = $_SESSION['user_id'];
-        $partnerId = (int) $vars['id'];
-        $messages = $this->messageService->getConversation($userId, $partnerId);
+        $otherUserId = (int) $vars['id'];
+        $messages = $this->messageService->getConversation($userId, $otherUserId);
         require __DIR__ . '/../Views/chat.php';
     }
 
