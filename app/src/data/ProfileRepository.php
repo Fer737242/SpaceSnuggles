@@ -27,33 +27,38 @@ class ProfileRepository implements ProfileRepositoryInterface
 
     public function save($profile)
     {
-        $sql = "INSERT INTO profiles (user_id, first_name, last_name, species, planet, bio, profile_picture) 
-                VALUES (:user_id, :first_name, :last_name, :species, :planet, :bio, :profile_picture)
-                ON DUPLICATE KEY UPDATE 
-                first_name = :first_name, 
-                last_name = :last_name, 
-                species = :species, 
-                planet = :planet, 
-                bio = :bio";
-        if ($profile->profile_picture !== null) {
-            $sql .= ", profile_picture = :profile_picture";
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM profiles WHERE user_id = :id");
+        $stmt->execute([':id' => $profile['user_id']]);
+        $exists = $stmt->fetchColumn() > 0;
+        if ($exists) {
+            $sql = "UPDATE profiles 
+                    SET first_name = :first_name, 
+                        last_name = :last_name, 
+                        species = :species, 
+                        planet = :planet, 
+                        bio = :bio,
+                        profile_picture = :profile_picture
+                    WHERE user_id = :user_id";
+        } else {
+            $sql = "INSERT INTO profiles (user_id, first_name, last_name, species, planet, bio, profile_picture) 
+                    VALUES (:user_id, :first_name, :last_name, :species, :planet, :bio, :profile_picture)";
         }
         $stmt = $this->db->prepare($sql);
-        $params = [
-            ':user_id' => $profile->user_id,
-            ':first_name' => $profile->first_name,
-            ':last_name' => $profile->last_name,
-            ':species' => $profile->species,
-            ':planet' => $profile->planet,
-            ':bio' => $profile->bio,
-            ':profile_picture' => $profile->profile_picture ?? ($this->getByUserId($profile->user_id)['profile_picture'] ?? 'default.png')
-        ];
+        return $stmt->execute([
+            ':user_id'       => $profile['user_id'],
+            ':first_name'    => $profile['first_name'],
+            ':last_name'     => $profile['last_name'],
+            ':species'       => $profile['species'],
+            ':planet'        => $profile['planet'],
+            ':bio'           => $profile['bio'],
+            ':profile_picture' => $profile['profile_picture'] ?? 'default.png'
+        ]);
         return $stmt->execute($params);
     }
 
     public function getAllExcept($userId)
     {
-        // join with the user table just in case we need the email later
+        // join with the user table just in case need the email later
         $query = "SELECT * FROM profiles WHERE user_id != :user_id";
         $stmt = $this->db->prepare($query);
         $stmt->bindParam(':user_id', $userId);

@@ -1,6 +1,13 @@
 <?php require __DIR__ . '/partials/header.php'; ?>
 
 <div class="container py-5">
+    <?php if (isset($_GET['liked'])): ?>
+    <div id="flash-message" class="alert alert-success alert-dismissible fade show shadow mb-4" role="alert">
+        <i class="bi bi-wifi"></i> <strong>Signal Transmitted!</strong> Awaiting response.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <?php endif; ?>
+
     <div class="row justify-content-center">
         <div class="col-md-10 col-lg-8">
             <a href="/browse" class="btn btn-outline-info mb-4">Back to Discover</a>
@@ -31,8 +38,15 @@
                                 <p class="lead italic text-light">"<?= nl2br(htmlspecialchars($alien['bio'])) ?>"</p>
                             </div>
 
-                            <form action="/like/<?= $alien['user_id'] ?>" method="POST" class="mt-5">
-                                <button type="submit" class="btn btn-danger btn-lg w-100">Send Signal</button>
+                            <form action="/like/<?= htmlspecialchars($alien['user_id']) ?>" method="POST"
+                                class="d-grid gap-2">
+
+                                <input type="hidden" name="source" value="details">
+
+                                <button type="submit" class="btn btn-primary btn-lg w-100 shadow">
+                                    <i class="bi bi-broadcast"></i> Send Signal
+                                </button>
+
                             </form>
                         </div>
                     </div>

@@ -77,7 +77,7 @@
                             </p>
                             <form action="/unlike/<?= $signal['user_id'] ?>" method="POST"
                                 onsubmit="return confirm('Do you really want to sever this connection?');">
-                                <button type="button" class="btn btn-outline-secondary btn-sm w-100"
+                                <button type="button" class="btn btn-warning btn-sm w-100 fw-bold"
                                     data-bs-toggle="modal" data-bs-target="#unlikeModal"
                                     data-userid="<?= $signal['user_id'] ?>"
                                     data-username="<?= htmlspecialchars($signal['first_name']) ?>">
@@ -90,18 +90,6 @@
                 <?php endforeach; ?>
                 <?php endif; ?>
             </div>
-        </div>
-
-        <div class="d-grid gap-2 mb-2">
-            <a href="/messages/<?= $match['user_id'] ?>" class="btn btn-info btn-sm fw-bold text-dark">
-                <i class="bi bi-chat-dots-fill"></i> Find a new signal
-            </a>
-
-            <button type="button" class="btn btn-outline-secondary btn-sm w-100" data-bs-toggle="modal"
-                data-bs-target="#unlikeModal" data-userid="<?= $match['user_id'] ?>"
-                data-username="<?= htmlspecialchars($match['first_name']) ?>">
-                Cancel Signal
-            </button>
         </div>
 
         <div class="tab-pane fade" id="received-signals" role="tabpanel">
@@ -145,7 +133,7 @@
                 The connection will be lost in deep space.
             </div>
             <div class="modal-footer border-secondary">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-warning" data-bs-dismiss="modal">Cancel </button>
 
                 <form id="unlikeForm" action="" method="POST">
                     <button type="submit" class="btn btn-danger">Sever Connection</button>

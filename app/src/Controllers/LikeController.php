@@ -22,7 +22,12 @@ class LikeController
         $userId = $_SESSION['user_id'];
         $targetUserId = $vars['id'];
         $this->likeRepo->addLike($userId, $targetUserId);
-        header('Location: /browse?liked=true');
+        $source = $_POST['source'] ?? '';
+        if ($source === 'details') {
+            header("Location: /view-profile/$targetUserId?liked=true");
+        } else {
+            header('Location: /browse?liked=true#browse');
+        }
         exit;
     }
 

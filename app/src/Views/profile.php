@@ -1,6 +1,14 @@
 <?php require __DIR__ . '/partials/header.php'; ?>
 
 <div class="container py-4">
+
+    <?php if (isset($_GET['updated'])): ?>
+        <div id="flash-message" class="alert alert-success alert-dismissible fade show shadow" role="alert">
+            <i class="bi bi-check-circle-fill"></i> <strong>Transmission Complete.</strong> Profile data updated.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
+
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card bg-dark text-white shadow border-info">
@@ -45,8 +53,8 @@
                             <input type="file" name="profile_picture"
                                 class="form-control bg-secondary text-white border-0">
                             <?php if (!empty($profile['profile_picture'])): ?>
-                            <p class="mt-2 small text-muted">Current file:
-                                <?= htmlspecialchars($profile['profile_picture']) ?></p>
+                                <p class="mt-2 small text-muted">Current file:
+                                    <?= htmlspecialchars($profile['profile_picture']) ?></p>
                             <?php endif; ?>
                         </div>
                         <button type="submit" class="btn btn-info w-100 fw-bold">Update Profile</button>
@@ -64,11 +72,11 @@
                 Once you delete your account, there is no going back.
                 Your identity will be wiped from the database, but your sent messages
                 will remain visible as "Deleted User".
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                    data-bs-target="#deleteAccountModal">
+                    Delete Account
+                </button>
             </p>
-            <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                data-bs-target="#deleteAccountModal">
-                Delete Account
-            </button>
         </div>
     </div>
 
@@ -94,5 +102,16 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Auto-close the alert after 3 seconds
+    const flashMessage = document.getElementById('flash-message');
+    if (flashMessage) {
+        setTimeout(() => {
+            const alert = bootstrap.Alert.getOrCreateInstance(flashMessage);
+            alert.close();
+        }, 3000);
+    }
+</script>
 
 <?php require __DIR__ . '/partials/footer.php'; ?>
