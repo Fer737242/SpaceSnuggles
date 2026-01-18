@@ -18,21 +18,31 @@ use function FastRoute\simpleDispatcher;
  */
 $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/', ['App\Controllers\HomeController', 'index']);
+    // User 
     $r->addRoute('GET', '/register', ['App\Controllers\UserController', 'register']);
     $r->addRoute('POST', '/register', ['App\Controllers\UserController', 'store']);
     $r->addRoute('GET', '/login', ['App\Controllers\UserController', 'login']);
     $r->addRoute('POST', '/login', ['App\Controllers\UserController', 'authenticate']);
     $r->addRoute('GET', '/logout', ['App\Controllers\UserController', 'logout']);
+    $r->addRoute('POST', '/delete-account', ['App\Controllers\UserController', 'deleteAccount']);
+    // Profiles
     $r->addRoute('GET', '/profile', ['App\Controllers\ProfileController', 'show']);
     $r->addRoute('POST', '/profile', ['App\Controllers\ProfileController', 'update']);
+    // Browse 
     $r->addRoute('GET', '/browse', ['App\Controllers\BrowseController', 'index']);
     $r->addRoute('GET', '/view-profile/{id:\d+}', ['App\Controllers\BrowseController', 'viewAlien']);
+    // All about matches
     $r->addRoute('POST', '/like/{id:\d+}', ['App\Controllers\LikeController', 'sendSignal']);
     $r->addRoute('POST', '/unlike/{id:\d+}', ['App\Controllers\LikeController', 'unlike']);
     $r->addRoute('GET', '/matches', ['App\Controllers\LikeController', 'myMatches']);
+    // API Endpoints
     $r->addRoute('GET', '/api/matches', ['App\Controllers\ApiController', 'getMatches']);
     $r->addRoute('POST', '/api/like/{id:\d+}', ['App\Controllers\ApiController', 'postLike']);
     $r->addRoute('DELETE', '/api/unlike/{id:\d+}', ['App\Controllers\ApiController', 'deleteLike']);
+    // Messags
+    $r->addRoute('GET', '/messages', ['App\Controllers\MessageController', 'index']);
+    $r->addRoute('GET', '/messages/{id:\d+}', ['App\Controllers\MessageController', 'chat']);
+    $r->addRoute('POST', '/messages/{id:\d+}', ['App\Controllers\MessageController', 'send']);
 });
 
 /**
@@ -51,11 +61,13 @@ switch ($routeInfo[0]) {
         http_response_code(404);
         echo 'Not Found';
         break;
+
     // Handle routes that were invoked with the wrong HTTP method
     case FastRoute\Dispatcher::METHOD_NOT_ALLOWED:
         http_response_code(405);
         echo 'Method Not Allowed';
         break;
+
     // Handle found routes
     case FastRoute\Dispatcher::FOUND:
         /**
@@ -76,16 +88,32 @@ switch ($routeInfo[0]) {
         $class = $routeInfo[1][0];
         $method = $routeInfo[1][1];
 
-        // --- START OF MODIFICATION ---
-        // We check which class we are initiating and "inject" the required dependencies.
+        // DEPENDENCY INJECTION 
         if ($class === 'App\Controllers\ProfileController') {
             $repo = new \App\Data\ProfileRepository();
             $controller = new $class($repo);
+        } elseif ($class === 'App\Controllers\LikeController') {
+            $repo = new \App\Data\LikeRepository();
+            $controller = new $class($repo);
+        } elseif ($class === 'App\Controllers\MessageController') {
+            $repo = new \App\Data\MessageRepository();
+            $controller = new $class($repo);
+        } elseif ($class === 'App\Controllers\UserController') {
+            $repo = new \App\Data\UserRepository();
+            $controller = new $class($repo);
+        } elseif ($class === 'App\Controllers\ApiController') {
+            // NOTE: If you updated ApiController to use the Interface, use these lines:
+            // $repo = new \App\Data\LikeRepository();
+            // $controller = new $class($repo);
+
+            // If ApiController is NOT refactored yet, use this:
+            $controller = new $class();
         } else {
-            // Default creation for controllers without special constructor requirements
+            // For all other controllers (Home, User, Browse) that don't need arguments
             $controller = new $class();
         }
-        // --- END OF MODIFICATION ---
+
+        // --------------------------------------------------------
 
         $vars = $routeInfo[2];
         $controller->$method($vars);

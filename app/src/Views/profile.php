@@ -55,6 +55,44 @@
             </div>
         </div>
     </div>
+
+    <hr class="my-5 border-secondary">
+    <div class="card border-danger bg-dark mb-5">
+        <div class="card-body">
+            <h5 class="card-title text-danger">Danger Zone</h5>
+            <p class="card-text text-muted">
+                Once you delete your account, there is no going back.
+                Your identity will be wiped from the database, but your sent messages
+                will remain visible as "Deleted User".
+            </p>
+            <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                data-bs-target="#deleteAccountModal">
+                Delete Account
+            </button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-light border-danger">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-danger">⚠️ Self-Destruct Sequence</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you absolutely sure?</p>
+                    <p>This action <strong>cannot</strong> be undone. Your profile will be permanently erased.</p>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abort</button>
+                    <form action="/delete-account" method="POST">
+                        <button type="submit" class="btn btn-danger">Confirm Deletion</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <?php require __DIR__ . '/partials/footer.php'; ?>

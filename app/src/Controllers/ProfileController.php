@@ -15,7 +15,7 @@ class ProfileController
 
     public function show()
     {
-        if (session_status() === PHP_SESSION_NONE) session_start();
+        if (session_status() === PHP_SESSION_NONE);
 
         if (!isset($_SESSION['user_id'])) {
             header("Location: /login");
@@ -29,7 +29,7 @@ class ProfileController
     public function update()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (session_status() === PHP_SESSION_NONE) session_start();
+            if (session_status() === PHP_SESSION_NONE);
             $userId = $_SESSION['user_id'];
 
             // Gather Form Data

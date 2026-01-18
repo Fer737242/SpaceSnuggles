@@ -68,7 +68,7 @@ docker compose down
 
 ### Fernando Vazquez Juarez - 737242 - Comments
 
-## 📜 Compliance & Ethics
+### Compliance & Ethics
 
 ### GDPR
 
@@ -83,3 +83,7 @@ docker compose down
 - **High-contrast UI elements** due to dark theme
 - Implements **Bootstrap** for a fully responsive and operable layout.
 - Clear and cool **PHP-driven feedback alerts** for user actions
+
+### MVC
+
+- User and Profile use Models and the Message and Like features use associative arrays. This decision was made because those features rely on JOINs by merging info from the profiles and messages, and: 'associative arrays offer a more flexible structure for handling these data sets without the overhead of complex DTO mapping'

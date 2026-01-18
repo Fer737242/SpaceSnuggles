@@ -2,55 +2,53 @@
 
 namespace App\Controllers;
 
-use App\Data\LikeRepository;
-
-require_once __DIR__ . '/../data/LikeRepository.php';
+use App\Data\LikeRepositoryInterface;
 
 class LikeController
 {
     private $likeRepo;
 
-    public function __construct()
+    public function __construct(LikeRepositoryInterface $likeRepo)
     {
-        $this->likeRepo = new LikeRepository();
+        $this->likeRepo = $likeRepo;
     }
 
     public function sendSignal($vars)
     {
         if (!isset($_SESSION['user_id'])) {
-            header("Location: /login");
-            exit();
-        }
-
-        $this->likeRepo->addLike($_SESSION['user_id'], $vars['id']);
-        header("Location: /matches?liked=1");
-        exit();
-    }
-
-    public function myMatches()
-    {
-        if (!isset($_SESSION['user_id'])) {
-            header("Location: /login");
-            exit();
+            header('Location: /login');
+            exit;
         }
         $userId = $_SESSION['user_id'];
-        $sentSignals = $this->likeRepo->getSentSignals($userId);
-        $mutualMatches = $this->likeRepo->getMutualMatches($userId);
-        $receivedSignals = $this->likeRepo->getReceivedSignals($userId);
-        require __DIR__ . '/../Views/matches.php';
+        $targetUserId = $vars['id'];
+        $this->likeRepo->addLike($userId, $targetUserId);
+        header('Location: /browse?liked=true');
+        exit;
     }
+
     public function unlike($vars)
     {
-        // 1. Get the ID out of the array (FastRoute passes it as ['id' => 'val'])
-        $likedUserId = $vars['id'];
         if (!isset($_SESSION['user_id'])) {
             header('Location: /login');
             exit;
         }
         $userId = $_SESSION['user_id'];
-        $likeRepo = new \App\Data\LikeRepository();
-        $likeRepo->removeLike($userId, $likedUserId);
+        $likedUserId = $vars['id'];
+        $this->likeRepo->removeLike($userId, $likedUserId);
         header('Location: /matches?unliked=true#signals');
         exit;
+    }
+
+    public function myMatches()
+    {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: /login');
+            exit;
+        }
+        $userId = $_SESSION['user_id'];
+        $mutualMatches = $this->likeRepo->getMutualMatches($userId);
+        $sentSignals = $this->likeRepo->getSentSignals($userId);
+        $receivedSignals = $this->likeRepo->getReceivedSignals($userId);
+        require __DIR__ . '/../Views/matches.php';
     }
 }

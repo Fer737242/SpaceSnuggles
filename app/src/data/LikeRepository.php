@@ -6,7 +6,7 @@ use PDO;
 
 require_once 'Database.php';
 
-class LikeRepository
+class LikeRepository implements LikeRepositoryInterface
 {
     private $db;
 

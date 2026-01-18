@@ -33,11 +33,14 @@
                         <li class="nav-item"><a class="nav-link" href="/browse">Browse</a></li>
                         <li class="nav-item">
                             <a class="nav-link position-relative" href="/matches">
-                                Matches
+                                Matches & Signals
                                 <?php if ($incomingCount > 0): ?>
                                 <span class="badge rounded-pill bg-danger ms-1"><?= $incomingCount ?></span>
                                 <?php endif; ?>
                             </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/messages">Messages</a>
                         </li>
                         <?php endif; ?>
                     </ul>

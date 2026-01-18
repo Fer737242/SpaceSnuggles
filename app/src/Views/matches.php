@@ -4,7 +4,17 @@
     <h2 class="text-center mb-5">Successful Transmissions</h2>
 
     <?php if (isset($_GET['unliked'])): ?>
-    <div class="alert alert-warning text-center shadow-sm">Signal cancelled. The connection won't proceed.</div>
+    <div id="flash-message" class="alert alert-warning alert-dismissible fade show text-center shadow-sm" role="alert">
+        ✅ Signal cancelled. The connection is now lost succesfully ✅.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['liked'])): ?>
+    <div id="flash-message" class="alert alert-success alert-dismissible fade show text-center shadow-sm" role="alert">
+        Signal sent successfully!
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
     <?php endif; ?>
 
     <?php if (isset($_GET['liked'])): ?>
@@ -14,7 +24,7 @@
     <ul class="nav nav-tabs mb-4 border-bottom-0" id="matchTabs" role="tablist">
         <li class="nav-item">
             <button class="nav-link active bg-danger text-white fw-bold border-0" id="mutual-tab" data-bs-toggle="tab"
-                data-bs-target="#mutual" type="button">Mutual Matches 💖</button>
+                data-bs-target="#mutual" type="button">Matches 💖</button>
         </li>
         <li class="nav-item">
             <button class="nav-link text-info fw-bold border-0" id="signals-tab" data-bs-toggle="tab"
@@ -82,6 +92,18 @@
             </div>
         </div>
 
+        <div class="d-grid gap-2 mb-2">
+            <a href="/messages/<?= $match['user_id'] ?>" class="btn btn-info btn-sm fw-bold text-dark">
+                <i class="bi bi-chat-dots-fill"></i> Find a new signal
+            </a>
+
+            <button type="button" class="btn btn-outline-secondary btn-sm w-100" data-bs-toggle="modal"
+                data-bs-target="#unlikeModal" data-userid="<?= $match['user_id'] ?>"
+                data-username="<?= htmlspecialchars($match['first_name']) ?>">
+                Cancel Signal
+            </button>
+        </div>
+
         <div class="tab-pane fade" id="received-signals" role="tabpanel">
             <div class="row">
                 <?php if (empty($receivedSignals)): ?>
@@ -111,20 +133,22 @@
 
 <div class="modal fade" id="unlikeModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content bg-dark border-info text-light shadow-lg">
+        <div class="modal-content bg-dark text-light border-secondary">
             <div class="modal-header border-secondary">
-                <h5 class="modal-title text-info">📡 Signal Termination</h5>
+                <h5 class="modal-title text-danger">⚠️ Signal Interruption</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                     aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 Are you sure you wish to stop transmitting to <strong id="modalUserName" class="text-info"></strong>?
+                <br>
                 The connection will be lost in deep space.
             </div>
             <div class="modal-footer border-secondary">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Keep Signal</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+
                 <form id="unlikeForm" action="" method="POST">
-                    <button type="submit" class="btn btn-info text-dark fw-bold">Confirm Cancellation</button>
+                    <button type="submit" class="btn btn-danger">Sever Connection</button>
                 </form>
             </div>
         </div>
@@ -143,6 +167,13 @@ if (unlikeModal) {
         modalNameSpan.textContent = userName;
         form.action = '/unlike/' + userId;
     });
+}
+const flashMessage = document.getElementById('flash-message');
+if (flashMessage) {
+    setTimeout(() => {
+        const alert = bootstrap.Alert.getOrCreateInstance(flashMessage);
+        alert.close();
+    }, 3000);
 }
 </script>
 
