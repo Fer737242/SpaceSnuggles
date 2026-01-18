@@ -4,21 +4,21 @@
     <h2 class="text-center mb-5">Successful Transmissions</h2>
 
     <?php if (isset($_GET['unliked'])): ?>
-    <div id="flash-message" class="alert alert-warning alert-dismissible fade show text-center shadow-sm" role="alert">
-        ✅ Signal cancelled. The connection is now lost succesfully ✅.
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
+        <div id="flash-message" class="alert alert-warning alert-dismissible fade show text-center shadow-sm" role="alert">
+            ✅ Signal cancelled. The connection is now lost succesfully ✅.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
     <?php endif; ?>
 
     <?php if (isset($_GET['liked'])): ?>
-    <div id="flash-message" class="alert alert-success alert-dismissible fade show text-center shadow-sm" role="alert">
-        Signal sent successfully!
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
+        <div id="flash-message" class="alert alert-success alert-dismissible fade show text-center shadow-sm" role="alert">
+            Signal sent successfully!
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
     <?php endif; ?>
 
     <?php if (isset($_GET['liked'])): ?>
-    <div class="alert alert-success text-center shadow-sm">Signal sent successfully!</div>
+        <div class="alert alert-success text-center shadow-sm">Signal sent successfully!</div>
     <?php endif; ?>
 
     <ul class="nav nav-tabs mb-4 border-bottom-0" id="matchTabs" role="tablist">
@@ -42,21 +42,21 @@
         <div class="tab-pane fade show active" id="mutual" role="tabpanel">
             <div class="row">
                 <?php if (empty($mutualMatches)): ?>
-                <p class="text-center text-muted mt-4">No mutual connections detected yet.</p>
+                    <p class="text-center text-muted mt-4">No mutual connections detected yet.</p>
                 <?php else: ?>
-                <?php foreach ($mutualMatches as $match): ?>
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 bg-black border-danger text-white">
-                        <img src="/uploads/<?= htmlspecialchars($match['profile_picture'] ?? 'default.png') ?>"
-                            class="card-img-top" style="height: 200px; object-fit: cover;">
-                        <div class="card-body text-center">
-                            <h5 class="card-title"><?= htmlspecialchars($match['first_name']) ?></h5>
-                            <p class="badge bg-danger"><?= htmlspecialchars($match['species'] ?? 'Unknown') ?></p>
-                            <p class="small text-muted">Intergalactic Match confirmed! 🚀</p>
+                    <?php foreach ($mutualMatches as $match): ?>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-black border-danger text-white">
+                                <img src="/uploads/<?= htmlspecialchars($match['profile_picture'] ?? 'default.png') ?>"
+                                    class="card-img-top" style="height: 200px; object-fit: cover;">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title"><?= htmlspecialchars($match['first_name']) ?></h5>
+                                    <p class="badge bg-danger"><?= htmlspecialchars($match['species'] ?? 'Unknown') ?></p>
+                                    <p class="small text-muted">Intergalactic Match confirmed! 🚀</p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
                 <?php endif; ?>
             </div>
         </div>
@@ -64,30 +64,31 @@
         <div class="tab-pane fade" id="signals" role="tabpanel">
             <div class="row">
                 <?php if (empty($sentSignals)): ?>
-                <p class="text-center text-muted mt-4">You haven't sent any signals yet.</p>
+                    <p class="text-center text-muted mt-4">You haven't sent any signals yet.</p>
                 <?php else: ?>
-                <?php foreach ($sentSignals as $signal): ?>
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 bg-black border-info text-white">
-                        <img src="/uploads/<?= htmlspecialchars($signal['profile_picture'] ?? 'default.png') ?>"
-                            class="card-img-top" style="height: 200px; object-fit: cover;">
-                        <div class="card-body text-center">
-                            <h5 class="card-title"><?= htmlspecialchars($signal['first_name']) ?></h5>
-                            <p class="badge bg-info text-dark"><?= htmlspecialchars($signal['species'] ?? 'Unknown') ?>
-                            </p>
-                            <form action="/unlike/<?= $signal['user_id'] ?>" method="POST"
-                                onsubmit="return confirm('Do you really want to sever this connection?');">
-                                <button type="button" class="btn btn-warning btn-sm w-100 fw-bold"
-                                    data-bs-toggle="modal" data-bs-target="#unlikeModal"
-                                    data-userid="<?= $signal['user_id'] ?>"
-                                    data-username="<?= htmlspecialchars($signal['first_name']) ?>">
-                                    Cancel Signal
-                                </button>
-                            </form>
+                    <?php foreach ($sentSignals as $signal): ?>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-black border-info text-white">
+                                <img src="/uploads/<?= htmlspecialchars($signal['profile_picture'] ?? 'default.png') ?>"
+                                    class="card-img-top" style="height: 200px; object-fit: cover;">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title"><?= htmlspecialchars($signal['first_name']) ?></h5>
+                                    <p class="badge bg-info text-dark"><?= htmlspecialchars($signal['species'] ?? 'Unknown') ?>
+                                    </p>
+                                    <form action="/unlike/<?= $signal['user_id'] ?>" method="POST"
+                                        onsubmit="return confirm('Do you really want to sever this connection?');">
+                                        <input type="hidden" name="csrf_token" value="<?= \App\Security\CsrfToken::generate() ?>">
+                                        <button type="button" class="btn btn-warning btn-sm w-100 fw-bold"
+                                            data-bs-toggle="modal" data-bs-target="#unlikeModal"
+                                            data-userid="<?= $signal['user_id'] ?>"
+                                            data-username="<?= htmlspecialchars($signal['first_name']) ?>">
+                                            Cancel Signal
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
                 <?php endif; ?>
             </div>
         </div>
@@ -95,24 +96,25 @@
         <div class="tab-pane fade" id="received-signals" role="tabpanel">
             <div class="row">
                 <?php if (empty($receivedSignals)): ?>
-                <p class="text-center text-muted mt-4">No incoming signals yet.</p>
+                    <p class="text-center text-muted mt-4">No incoming signals yet.</p>
                 <?php else: ?>
-                <?php foreach ($receivedSignals as $incoming): ?>
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 bg-black border-warning text-white">
-                        <img src="/uploads/<?= htmlspecialchars($incoming['profile_picture'] ?? 'default.png') ?>"
-                            class="card-img-top" style="height: 200px; object-fit: cover;">
-                        <div class="card-body text-center">
-                            <h5 class="card-title"><?= htmlspecialchars($incoming['first_name']) ?></h5>
-                            <p class="badge bg-warning text-dark">Wants to Connect!</p>
-                            <form action="/like/<?= $incoming['user_id'] ?>" method="POST" class="mt-2">
-                                <button type="submit" class="btn btn-warning btn-sm w-100 fw-bold">Send Signal
-                                    Back</button>
-                            </form>
+                    <?php foreach ($receivedSignals as $incoming): ?>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-black border-warning text-white">
+                                <img src="/uploads/<?= htmlspecialchars($incoming['profile_picture'] ?? 'default.png') ?>"
+                                    class="card-img-top" style="height: 200px; object-fit: cover;">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title"><?= htmlspecialchars($incoming['first_name']) ?></h5>
+                                    <p class="badge bg-warning text-dark">Wants to Connect!</p>
+                                    <form action="/like/<?= $incoming['user_id'] ?>" method="POST" class="mt-2">
+                                        <input type="hidden" name="csrf_token" value="<?= \App\Security\CsrfToken::generate() ?>">
+                                        <button type="submit" class="btn btn-warning btn-sm w-100 fw-bold">Send Signal
+                                            Back</button>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
                 <?php endif; ?>
             </div>
         </div>
@@ -144,25 +146,25 @@
 </div>
 
 <script>
-const unlikeModal = document.getElementById('unlikeModal');
-if (unlikeModal) {
-    unlikeModal.addEventListener('show.bs.modal', event => {
-        const button = event.relatedTarget;
-        const userId = button.getAttribute('data-userid');
-        const userName = button.getAttribute('data-username');
-        const modalNameSpan = unlikeModal.querySelector('#modalUserName');
-        const form = unlikeModal.querySelector('#unlikeForm');
-        modalNameSpan.textContent = userName;
-        form.action = '/unlike/' + userId;
-    });
-}
-const flashMessage = document.getElementById('flash-message');
-if (flashMessage) {
-    setTimeout(() => {
-        const alert = bootstrap.Alert.getOrCreateInstance(flashMessage);
-        alert.close();
-    }, 3000);
-}
+    const unlikeModal = document.getElementById('unlikeModal');
+    if (unlikeModal) {
+        unlikeModal.addEventListener('show.bs.modal', event => {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-userid');
+            const userName = button.getAttribute('data-username');
+            const modalNameSpan = unlikeModal.querySelector('#modalUserName');
+            const form = unlikeModal.querySelector('#unlikeForm');
+            modalNameSpan.textContent = userName;
+            form.action = '/unlike/' + userId;
+        });
+    }
+    const flashMessage = document.getElementById('flash-message');
+    if (flashMessage) {
+        setTimeout(() => {
+            const alert = bootstrap.Alert.getOrCreateInstance(flashMessage);
+            alert.close();
+        }, 3000);
+    }
 </script>
 
 <?php require __DIR__ . '/partials/footer.php'; ?>

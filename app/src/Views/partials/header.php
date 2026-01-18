@@ -13,7 +13,7 @@
         <?php
         $incomingCount = 0;
         if (isset($_SESSION['user_id'])) {
-            $likeRepo = new \App\Data\LikeRepository();
+            $likeRepo = new \App\Repositories\LikeRepository();
             $incomingCount = $likeRepo->getReceivedCount($_SESSION['user_id']);
         }
         ?>
@@ -70,7 +70,7 @@
                 </div>
             </div>
         </nav>
-        👽
+        <a href="https://www.youtube.com/watch?v=U9VNGHIqdN8" target="_blank" style="text-decoration:none;">👽</a>
         <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-sm modal-dialog-centered">
                 <div class="modal-content bg-dark border-danger text-light">

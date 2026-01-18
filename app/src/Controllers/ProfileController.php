@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Data\ProfileRepositoryInterface;
+use App\Repositories\ProfileRepositoryInterface;
 
 class ProfileController
 {
@@ -29,6 +29,10 @@ class ProfileController
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (session_status() === PHP_SESSION_NONE);
+            if (!isset($_POST['csrf_token']) || !\App\Security\CsrfToken::validate($_POST['csrf_token'])) {
+                header('Location: /profile?error=invalid_token');
+                exit;
+            }
             $userId = $_SESSION['user_id'];
             $data = [
                 'user_id' => $userId,
@@ -36,7 +40,8 @@ class ProfileController
                 'last_name' => $_POST['last_name'] ?? '',
                 'species' => $_POST['species'] ?? '',
                 'planet' => $_POST['planet'] ?? '',
-                'bio' => $_POST['bio'] ?? ''
+                'bio' => $_POST['bio'] ?? '',
+                'birth_date' => $_POST['birth_date'] ?? null
             ];
             if (isset($_FILES['profile_picture']) && $_FILES['profile_picture']['error'] === UPLOAD_ERR_OK) {
                 $uploadDir = __DIR__ . '/../../public/uploads/';

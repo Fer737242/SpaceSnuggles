@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Data\LikeRepositoryInterface;
+use App\Repositories\LikeRepositoryInterface;
 
 class LikeController
 {
@@ -19,6 +19,11 @@ class LikeController
             header('Location: /login');
             exit;
         }
+        if (!isset($_POST['csrf_token']) || !\App\Security\CsrfToken::validate($_POST['csrf_token'])) {
+            header('Location: /browse?error=invalid_token');
+            exit;
+        }
+
         $userId = $_SESSION['user_id'];
         $targetUserId = $vars['id'];
         $this->likeRepo->addLike($userId, $targetUserId);
@@ -35,6 +40,10 @@ class LikeController
     {
         if (!isset($_SESSION['user_id'])) {
             header('Location: /login');
+            exit;
+        }
+        if (!isset($_POST['csrf_token']) || !\App\Security\CsrfToken::validate($_POST['csrf_token'])) {
+            header('Location: /matches?error=invalid_token');
             exit;
         }
         $userId = $_SESSION['user_id'];

@@ -90,20 +90,28 @@ switch ($routeInfo[0]) {
 
         // DEPENDENCY INJECTION 
         if ($class === 'App\Controllers\ProfileController') {
-            $repo = new \App\Data\ProfileRepository();
+            $repo = new \App\Repositories\ProfileRepository();
             $controller = new $class($repo);
         } elseif ($class === 'App\Controllers\LikeController') {
-            $repo = new \App\Data\LikeRepository();
+            $repo = new \App\Repositories\LikeRepository();
             $controller = new $class($repo);
         } elseif ($class === 'App\Controllers\MessageController') {
-            $repo = new \App\Data\MessageRepository();
-            $controller = new $class($repo);
+
+            // 1. Repo
+            $msgRepo = new \App\Repositories\MessageRepository();
+
+            // 2. Service (inject Repo)
+            $msgService = new \App\Services\MessageService($msgRepo);
+
+            // 3. Controller (inject Service)
+            $controller = new $class($msgService);
         } elseif ($class === 'App\Controllers\UserController') {
-            $repo = new \App\Data\UserRepository();
-            $controller = new $class($repo);
+            $userRepo = new \App\Repositories\UserRepository();
+            $userService = new \App\Services\UserService($userRepo);
+            $controller = new $class($userService);
         } elseif ($class === 'App\Controllers\ApiController') {
             // NOTE: If you updated ApiController to use the Interface, use these lines:
-            // $repo = new \App\Data\LikeRepository();
+            // $repo = new \App\Repositories\LikeRepository();
             // $controller = new $class($repo);
 
             // If ApiController is NOT refactored yet, use this:

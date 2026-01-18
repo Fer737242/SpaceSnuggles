@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data;
+namespace App\Repositories;
 
 interface LikeRepositoryInterface
 {
@@ -11,4 +11,5 @@ interface LikeRepositoryInterface
     public function getReceivedSignals($userId);
     public function getReceivedCount($userId);
     public function removeLike($userId, $likedUserId);
+    public function hasLiked(int $senderId, int $receiverId): bool;
 }

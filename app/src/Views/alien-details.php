@@ -22,25 +22,34 @@
                             style="object-fit: cover; min-height: 400px;">
                     </div>
                     <div class="col-md-7">
-                        <div class="card-body p-4">
+                        <div class="card-body p-4 text-light">
                             <h1 class="display-5 fw-bold text-danger mb-0">
                                 <?= htmlspecialchars($alien['first_name'] . ' ' . $alien['last_name']) ?></h1>
                             <p class="text-info fs-5 mb-4">Origin: <?= htmlspecialchars($alien['planet']) ?></p>
 
                             <div class="mb-4">
-                                <h5 class="text-uppercase text-muted small border-bottom border-secondary pb-1">Species
+                                <h5 class="text-uppercase text-light small border-bottom border-secondary pb-1">Species
                                 </h5>
-                                <p class="fs-4"><?= htmlspecialchars($alien['species']) ?></p>
+                                <p class="fs-5 text-light"><?= htmlspecialchars($alien['species']) ?></p>
                             </div>
 
                             <div class="mb-4">
-                                <h5 class="text-uppercase text-muted small border-bottom border-secondary pb-1">Bio</h5>
-                                <p class="lead italic text-light">"<?= nl2br(htmlspecialchars($alien['bio'])) ?>"</p>
+                                <h5 class="text-uppercase text-light small border-bottom border-secondary pb-1">Birth
+                                    Date</h5>
+                                <p class="fs-5 text-light mb-0">
+                                    <?= htmlspecialchars($alien['birth_date'] ?? 'Unknown') ?>
+                                </p>
+                            </div>
+
+                            <div class="mb-4">
+                                <h5 class="text-uppercase text-light small border-bottom border-secondary pb-1">Bio</h5>
+                                <p class="fs-5 text-light">"<?= nl2br(htmlspecialchars($alien['bio'])) ?>"</p>
                             </div>
 
                             <form action="/like/<?= htmlspecialchars($alien['user_id']) ?>" method="POST"
                                 class="d-grid gap-2">
-
+                                <input type="hidden" name="csrf_token"
+                                    value="<?= \App\Security\CsrfToken::generate() ?>">
                                 <input type="hidden" name="source" value="details">
 
                                 <button type="submit" class="btn btn-primary btn-lg w-100 shadow">

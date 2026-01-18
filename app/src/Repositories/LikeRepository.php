@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data;
+namespace App\Repositories;
 
 use PDO;
 
@@ -77,6 +77,7 @@ class LikeRepository implements LikeRepositoryInterface
         $stmt->execute([':u' => $userId]);
         return $stmt->fetchColumn();
     }
+
     public function removeLike($userId, $likedUserId)
     {
         $query = "DELETE FROM likes WHERE user_id = :user_id AND liked_user_id = :liked_id";
@@ -85,5 +86,13 @@ class LikeRepository implements LikeRepositoryInterface
             ':user_id' => $userId,
             ':liked_id' => $likedUserId
         ]);
+    }
+
+    public function hasLiked(int $senderId, int $receiverId): bool
+    {
+        $query = "SELECT COUNT(*) FROM likes WHERE user_id = :sender AND liked_user_id = :receiver";
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([':sender' => $senderId, ':receiver' => $receiverId]);
+        return $stmt->fetchColumn() > 0;
     }
 }

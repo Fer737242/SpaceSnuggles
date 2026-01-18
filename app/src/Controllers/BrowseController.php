@@ -2,9 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Data\ProfileRepository;
-
-require_once __DIR__ . '/../data/ProfileRepository.php';
+use App\Repositories\ProfileRepository;
 
 class BrowseController
 {

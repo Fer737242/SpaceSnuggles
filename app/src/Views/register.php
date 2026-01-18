@@ -6,6 +6,7 @@
             <div class="card bg-dark text-white p-4 shadow border-success">
                 <h2 class="text-center mb-4">Join the Galaxy</h2>
                 <form action="/register" method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= \App\Security\CsrfToken::generate() ?>">
                     <div class="mb-3">
                         <label>New Email Transmission</label>
                         <input type="email" name="email" class="form-control bg-secondary text-white border-0" required>

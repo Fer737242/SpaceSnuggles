@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data;
+namespace App\Repositories;
 
 use PDO;
 
@@ -37,11 +37,14 @@ class ProfileRepository implements ProfileRepositoryInterface
                         species = :species, 
                         planet = :planet, 
                         bio = :bio,
-                        profile_picture = :profile_picture
+                        profile_picture = :profile_picture,
+                        birth_date = :birth_date  
                     WHERE user_id = :user_id";
         } else {
-            $sql = "INSERT INTO profiles (user_id, first_name, last_name, species, planet, bio, profile_picture) 
-                    VALUES (:user_id, :first_name, :last_name, :species, :planet, :bio, :profile_picture)";
+            $sql = "INSERT INTO profiles 
+                    (user_id, first_name, last_name, species, planet, bio, profile_picture, birth_date) 
+                    VALUES 
+                    (:user_id, :first_name, :last_name, :species, :planet, :bio, :profile_picture, :birth_date)";
         }
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
@@ -51,9 +54,9 @@ class ProfileRepository implements ProfileRepositoryInterface
             ':species'       => $profile['species'],
             ':planet'        => $profile['planet'],
             ':bio'           => $profile['bio'],
-            ':profile_picture' => $profile['profile_picture'] ?? 'default.png'
+            ':profile_picture' => $profile['profile_picture'] ?? 'default.png',
+            ':birth_date'    => !empty($profile['birth_date']) ? $profile['birth_date'] : null
         ]);
-        return $stmt->execute($params);
     }
 
     public function getAllExcept($userId)

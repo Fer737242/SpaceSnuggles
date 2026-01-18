@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data;
+namespace App\Repositories;
 
 use App\Models\User;
 use PDO;
@@ -23,7 +23,6 @@ class UserRepository implements UserRepositoryInterface
         $stmt = $this->db->prepare($query);
         $stmt->bindParam(':email', $email);
         $stmt->execute();
-
         if ($stmt->rowCount() > 0) {
             return true;
         }
@@ -36,7 +35,6 @@ class UserRepository implements UserRepositoryInterface
 
         $stmt = $this->db->prepare($query);
         $hashed_password = password_hash($user->password, PASSWORD_DEFAULT);
-
         $stmt->bindParam(':email', $user->email);
         $stmt->bindParam(':password', $hashed_password);
         $stmt->bindParam(':role', $user->role);
@@ -60,22 +58,14 @@ class UserRepository implements UserRepositoryInterface
     {
         try {
             $this->db->beginTransaction();
-
-            // 1. Anonymize the Login Credentials (USER Table)
-            // ONLY update email and password here. 
-            // We use UUID() to make sure the "deleted" email is unique so it doesn't crash unique constraints.
             $stmt = $this->db->prepare("
                 UPDATE user 
                 SET email = CONCAT('deleted_', :id, '_', UUID(), '@void.com'), 
                     password = :random_pass 
                 WHERE user_id = :id
             ");
-
             $randomPass = password_hash(bin2hex(random_bytes(16)), PASSWORD_BCRYPT);
             $stmt->execute([':id' => $userId, ':random_pass' => $randomPass]);
-
-            // 2. Anonymize the Personal Info (PROFILES Table)
-            // This is where first_name and last_name actually live!
             $stmtProfile = $this->db->prepare("
                 UPDATE profiles 
                 SET first_name = 'Deleted',
@@ -87,17 +77,11 @@ class UserRepository implements UserRepositoryInterface
                 WHERE user_id = :id
             ");
             $stmtProfile->execute([':id' => $userId]);
-
-            // 3. Remove Signals (Likes)
             $stmtLikes = $this->db->prepare("DELETE FROM likes WHERE user_id = :id");
             $stmtLikes->execute([':id' => $userId]);
-
             $this->db->commit();
             return true;
         } catch (\PDOException $e) {
-            // DEBUGGING: If it fails again, uncomment the line below to see the exact error on screen
-            // var_dump($e->getMessage()); die(); 
-
             $this->db->rollBack();
             return false;
         }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data;
+namespace App\Repositories;
 
 use PDO;
 
@@ -62,5 +62,44 @@ class MessageRepository implements MessageRepositoryInterface
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':me' => $userId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getMatchesWithLastMessage(int $userId): array
+    {
+        $sql = "
+            SELECT 
+                p.user_id, 
+                p.first_name, 
+                p.last_name, 
+                p.profile_picture,
+                (
+                    SELECT content 
+                    FROM messages m 
+                    WHERE (m.sender_id = :myId AND m.receiver_id = p.user_id) 
+                       OR (m.sender_id = p.user_id AND m.receiver_id = :myId)
+                    ORDER BY m.created_at DESC 
+                    LIMIT 1
+                ) as last_message,
+                (
+                    SELECT created_at 
+                    FROM messages m 
+                    WHERE (m.sender_id = :myId AND m.receiver_id = p.user_id) 
+                       OR (m.sender_id = p.user_id AND m.receiver_id = :myId)
+                    ORDER BY m.created_at DESC 
+                    LIMIT 1
+                ) as last_activity
+            FROM profiles p
+            -- JOIN 1: I liked them (Use liked_user_id)
+            JOIN likes l_me ON l_me.user_id = :myId AND l_me.liked_user_id = p.user_id
+            -- JOIN 2: They liked me (Use liked_user_id)
+            JOIN likes l_them ON l_them.user_id = p.user_id AND l_them.liked_user_id = :myId
+            
+            ORDER BY last_activity DESC
+        ";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':myId' => $userId]);
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 }

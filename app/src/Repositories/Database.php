@@ -1,6 +1,6 @@
 <?php
 
-// This wrapper prevents the "Fatal error: Cannot redeclare class Database" I was having. Used AI and found this solution.
+// This wrapper prevents the "Fatal error: Cannot redeclare class Database" I was having. Used AI to find this solution.
 if (!class_exists('Database')) {
     class Database
     {

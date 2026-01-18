@@ -17,47 +17,80 @@
                 </div>
                 <div class="card-body p-4">
                     <form action="/profile" method="POST" enctype="multipart/form-data">
-                        <div class="row mb-3">
-                            <div class="mb-3">
-                                <label for="first_name" class="form-label text-light">First Name</label>
-                                <input type="text" class="form-control bg-dark text-white border-secondary"
+
+                        <input type="hidden" name="csrf_token" value="<?= \App\Security\CsrfToken::generate() ?>">
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="first_name" class="form-label text-info">First Name</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary"
                                     id="first_name" name="first_name"
                                     value="<?= htmlspecialchars($profile['first_name'] ?? '') ?>" required>
                             </div>
                             <div class="col-md-6">
-                                <label for="last_name" class="form-label text-light">Last Name</label>
-                                <input type="text" name="last_name"
-                                    class="form-control bg-secondary text-white border-0"
+                                <label for="last_name" class="form-label text-info">Last Name</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary"
+                                    id="last_name" name="last_name"
                                     value="<?= htmlspecialchars($profile['last_name'] ?? '') ?>" required>
                             </div>
                         </div>
-                        <div class="row mb-3">
+
+                        <div class="row g-3 mb-3">
                             <div class="col-md-6">
-                                <label>Species</label>
-                                <input type="text" name="species" class="form-control bg-secondary text-white border-0"
-                                    value="<?= htmlspecialchars($profile['species'] ?? '') ?>">
+                                <label for="planet" class="form-label text-info">Home Planet</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary" id="planet"
+                                    name="planet" value="<?= htmlspecialchars($profile['planet'] ?? '') ?>" required>
                             </div>
                             <div class="col-md-6">
-                                <label>Home Planet</label>
-                                <input type="text" name="planet" class="form-control bg-secondary text-white border-0"
-                                    value="<?= htmlspecialchars($profile['planet'] ?? '') ?>">
+                                <label for="species" class="form-label text-info">Species</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary" id="species"
+                                    name="species" value="<?= htmlspecialchars($profile['species'] ?? '') ?>" required>
                             </div>
                         </div>
+
                         <div class="mb-3">
-                            <label>Biological Summary (Bio)</label>
-                            <textarea name="bio" class="form-control bg-secondary text-white border-0"
+                            <label for="birth_date" class="form-label text-info">Date of Birth (Earth Calendar)</label>
+                            <input type="date" class="form-control bg-dark text-light border-secondary" id="birth_date"
+                                name="birth_date" value="<?= htmlspecialchars($profile['birth_date'] ?? '') ?>">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="bio" class="form-label text-info">Bio / Mission Statement</label>
+                            <textarea class="form-control bg-dark text-light border-secondary" id="bio" name="bio"
                                 rows="4"><?= htmlspecialchars($profile['bio'] ?? '') ?></textarea>
                         </div>
+
                         <div class="mb-4">
-                            <label>Transmission Image (Photo)</label>
-                            <input type="file" name="profile_picture"
-                                class="form-control bg-secondary text-white border-0">
-                            <?php if (!empty($profile['profile_picture'])): ?>
-                                <p class="mt-2 small text-muted">Current file:
-                                    <?= htmlspecialchars($profile['profile_picture']) ?></p>
-                            <?php endif; ?>
+                            <label for="profile_picture" class="form-label text-info">Profile Hologram</label>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="file" class="form-control bg-dark text-light border-secondary"
+                                        id="profile_picture" name="profile_picture">
+                                    <div class="form-text text-muted">Leave empty to keep current picture.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <?php if (!empty($profile['profile_picture'])): ?>
+                                        <div class="text-center">
+                                            <p class="text-info small mb-2">Your current hologram:</p>
+                                            <img src="/uploads/<?= htmlspecialchars($profile['profile_picture']) ?>"
+                                                alt="Current profile picture" class="img-fluid rounded border border-info"
+                                                style="max-height: 150px; object-fit: cover;">
+                                        </div>
+                                    <?php else: ?>
+                                        <div class="text-center text-muted">
+                                            <p class="small">No hologram uploaded yet.</p>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
                         </div>
-                        <button type="submit" class="btn btn-info w-100 fw-bold">Update Profile</button>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-outline-primary btn-lg">
+                                <i class="bi bi-save-fill"></i> Update Identity
+                            </button>
+                        </div>
+
                     </form>
                 </div>
             </div>
@@ -67,15 +100,17 @@
     <hr class="my-5 border-secondary">
     <div class="card border-danger bg-dark mb-5">
         <div class="card-body">
-            <h5 class="card-title text-danger">Danger Zone</h5>
-            <p class="card-text text-muted">
-                Once you delete your account, there is no going back.
-                Your identity will be wiped from the database, but your sent messages
-                will remain visible as "Deleted User".
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="card-title text-danger mb-0">Danger Zone</h5>
                 <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
                     data-bs-target="#deleteAccountModal">
                     Delete Account
                 </button>
+            </div>
+            <p class="card-text text-muted mt-2">
+                Once you delete your account, there is no going back.
+                Your identity will be wiped from the database, but your sent messages
+                will remain visible as "Deleted User".
             </p>
         </div>
     </div>
@@ -95,6 +130,7 @@
                 <div class="modal-footer border-secondary">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abort</button>
                     <form action="/delete-account" method="POST">
+                        <input type="hidden" name="csrf_token" value="<?= \App\Security\CsrfToken::generate() ?>">
                         <button type="submit" class="btn btn-danger">Confirm Deletion</button>
                     </form>
                 </div>
@@ -104,7 +140,6 @@
 </div>
 
 <script>
-    // Auto-close the alert after 3 seconds
     const flashMessage = document.getElementById('flash-message');
     if (flashMessage) {
         setTimeout(() => {
